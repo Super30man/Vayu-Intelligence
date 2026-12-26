@@ -4,7 +4,7 @@
 
 Instead of hiding offline monitors behind smooth heatmaps or black-box scores, Vayu surfaces real data gaps, quality-control (QC) flags, and uncertainty-bounded predictions so anyone can check the air quality *and* know whether to trust the reading.
 
-> **Status:** Early development — **Stage 1** (OpenAQ v3 nationwide station & data-integrity audit)
+> **Status:** Early development — **Stage 1** (Webpage shell & interactive map with mock data)
 
 ---
 
@@ -41,11 +41,11 @@ Most consumer AQI apps average sparse government monitors into a single city sco
 
 ## Roadmap
 
-- [ ] **Stage 1:** Nationwide OpenAQ v3 station & data-integrity audit (`scripts/probe_openaq.py` → `docs/data_audit.md`)
-- [ ] **Stage 2:** PostgreSQL + PostGIS schema & idempotent ingestion pipeline with automated QC flags
-- [ ] **Stage 3:** Walk-forward forecasting baselines + XGBoost quantile model (`p10`/`p50`/`p90`) + anomaly detector
-- [ ] **Stage 4:** FastAPI backend with strict Pydantic contracts and CSV exports
-- [ ] **Stage 5:** Responsive web app ("Honest Atlas") with station map and actual-vs-forecast bands
+- [ ] **Stage 1:** Webpage shell ("Honest Atlas") — Next.js + MapLibre GL station map + Recharts forecast chart using clearly labeled mock data
+- [ ] **Stage 2:** Nationwide OpenAQ v3 station & data-integrity audit (`scripts/probe_openaq.py` → `docs/data_audit.md`)
+- [ ] **Stage 3:** PostgreSQL + PostGIS schema & idempotent ingestion pipeline with automated QC flags
+- [ ] **Stage 4:** Walk-forward forecasting baselines + XGBoost quantile model (`p10`/`p50`/`p90`) + anomaly detector
+- [ ] **Stage 5:** FastAPI backend with strict Pydantic contracts & CSV exports connected to the web app
 - [ ] **Stage 6:** Live deployment, benchmarks, and public `v1.0.0` release
 
 ---
@@ -53,7 +53,7 @@ Most consumer AQI apps average sparse government monitors into a single city sco
 ## Data Principles & Limitations
 
 - **No fake precision:** Never interpolate or invent neighborhood-level readings where no ground monitor exists.
-- **Clear separation:** Always distinguish **observed measurements**, **QC-flagged readings**, and **model forecasts**.
+- **Clear separation:** Always distinguish **observed measurements**, **QC-flagged readings**, and **model forecasts** (and label mock data clearly during UI prototyping).
 - **Baseline-first ML:** Always compare ML models against simple persistence and seasonal-naive baselines before claiming improvement.
 
 ---
