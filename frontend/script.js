@@ -1,7 +1,7 @@
 const stations = [
   {
     id: "mock-1",
-    name: "Bhubaneswar — Mock 1",
+    name: "Bhubaneswar — Mock",
     status: "Live QC",
     pm25: 64,
     pm10: 112,
@@ -11,7 +11,7 @@ const stations = [
   },
   {
     id: "mock-2",
-    name: "Cuttack — Mock 2",
+    name: "Cuttack — Mock",
     status: "Stale QC",
     pm25: 88,
     pm10: 145,
@@ -21,7 +21,7 @@ const stations = [
   },
   {
     id: "mock-3",
-    name: "Jharsuguda — Mock 3",
+    name: "Jharsuguda — Mock",
     status: "Live QC",
     pm25: 102,
     pm10: 178,
@@ -31,7 +31,7 @@ const stations = [
   },
   {
     id: "mock-4",
-    name: "Delhi — Mock 4",
+    name: "Delhi — Mock",
     status: "Flagged",
     pm25: 245,
     pm10: 390,
@@ -41,7 +41,7 @@ const stations = [
   },
   {
     id: "mock-5",
-    name: "Kolkata — Mock 5",
+    name: "Kolkata — Mock",
     status: "Live QC",
     pm25: 118,
     pm10: 196,
@@ -50,3 +50,34 @@ const stations = [
     source: "OpenAQ v3 (mock)"
   }
 ];
+function finddata(city) {
+  return stations.find(station =>
+    station.name.toLowerCase().includes(city.toLowerCase())
+  ) || null;
+}
+
+function displaydata(city) {
+  const data = finddata(city);
+
+  if (!data) return;
+
+  document.getElementById("name").textContent = data.name;
+  document.getElementById("status-badge").textContent = data.status;
+
+  document.getElementById("pm25").textContent =
+    `PM2.5: ${data.pm25} µg/m³`;
+
+  document.getElementById("pm10").textContent =
+    `PM10: ${data.pm10} µg/m³`;
+
+  document.getElementById("uptime").textContent =
+    `Uptime (7d): ${data.uptime}`;
+
+  document.getElementById("lastUpdated").textContent =
+    `Last updated: ${data.lastUpdated}`;
+
+  document.getElementById("source").textContent =
+    `Source: ${data.source}`;
+}
+
+displaydata("Delhi");
