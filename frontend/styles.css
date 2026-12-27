@@ -1,24 +1,97 @@
+:root {
+  --bg: #e2e8f0;
+  --text: #0f172a;
+  --surface: #ffffff;
+  --border: #cbd5e1;
+  --badge-bg: #bae6fd;
+  --badge-text: #0c4a6e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   font-family: system-ui, sans-serif;
-  background: #0f172a;
-  color: #f8fafc;
-  padding: 24px;
+  color: var(--text);
+}
+
+.map-layout {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.map-box {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+.brand-pill {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.brand-pill h1 {
+  font-size: 1.1rem;
 }
 
 .badge {
-  background: #f59e0b;
-  color: #0f172a;
+  background: var(--badge-bg);
+  color: var(--badge-text);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
 }
 
-.map-box,
 .station-card {
-  background: #1e293b;
-  border: 1px solid #334155;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
-  margin-top: 16px;
+  z-index: 10;
+}
+
+.station-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.station-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.card-meta p {
+  margin: 2px 0;
 }
