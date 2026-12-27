@@ -73,9 +73,24 @@ body {
   z-index: 10;
 }
 
+.station-card {
+  min-width: 280px;
+  max-width: 360px;
+  width: max-content;
+}
+
 .station-card h2 {
   font-size: 1.1rem;
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  /* keep your existing colors/padding */
+  white-space: nowrap; /* stops "Live QC" from splitting onto 2 lines */
 }
 
 .station-card h4 {
