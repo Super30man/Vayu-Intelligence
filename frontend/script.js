@@ -50,6 +50,24 @@ const stations = [
     source: "OpenAQ v3 (mock)"
   }
 ];
+
+const map = new maplibregl.Map({
+  container: "map", // if you add id="map" to .map-box
+  center: [82.8, 22.5], // [lng, lat] — MapLibre uses lng first, lat second
+  zoom: 4.2,
+  style: {
+    version: 8,
+    sources: {},
+    layers: [
+      {
+        id: "ocean-bg",
+        type: "background",
+        paint: { "background-color": "#0077BE" }
+      }
+    ]
+  }
+});
+
 function finddata(city) {
   return stations.find(station =>
     station.name.toLowerCase().includes(city.toLowerCase())
