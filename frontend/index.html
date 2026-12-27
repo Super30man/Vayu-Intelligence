@@ -16,17 +16,20 @@
       </div>
 
       <div class="station-card">
-        <h2>Bhubaneswar — #104 <span class="badge">Live QC</span></h2>
-        <h4>PM2.5: 64 µg/m³</h4>
-        <p>PM10: 112 µg/m³</p>
+        <h2>
+          <span id="name">Bhubaneswar — #104</span>
+          <span class="badge" id="status-badge">Live QC</span>
+        </h2>
+        <h4 id="pm25">PM2.5: 64 µg/m³</h4>
+        <p id="pm10">PM10: 112 µg/m³</p>
 
         <div class="card-meta">
-          <p>Uptime (7d): 94%</p>
-          <p>Last updated: 14 mins ago</p>
-          <p>Source: OpenAQ v3</p>
+          <p id="uptime">Uptime (7d): 94%</p>
+          <p id="lastUpdated">Last updated: 14 mins ago</p>
+          <p id="source">Source: OpenAQ v3</p>
         </div>
       </div>
     </div>
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
   </body>
 </html>
