@@ -7,14 +7,26 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <h1>Vayu Intelligence</h1>
-    <p>Honest air quality tracking. <span class="badge">Mock Data</span></p>
+    <div class="map-layout">
+      <div class="map-box">Map goes here</div>
 
-    <div class="map-box">Map goes here</div>
+      <div class="brand-pill">
+        <h1>Vayu Intelligence</h1>
+        <span class="badge">Mock Data</span>
+      </div>
 
-    <div class="station-card">
-      <h3>Bhubaneswar #104 <span class="badge">Stale QC</span></h3>
-      <p>PM2.5 is 64 µg/m³ right now.</p>
+      <div class="station-card">
+        <h2>Bhubaneswar — #104 <span class="badge">Live QC</span></h2>
+        <h4>PM2.5: 64 µg/m³</h4>
+        <p>PM10: 112 µg/m³</p>
+
+        <div class="card-meta">
+          <p>Uptime (7d): 94%</p>
+          <p>Last updated: 14 mins ago</p>
+          <p>Source: OpenAQ v3</p>
+        </div>
+      </div>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
