@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vayu Intelligence</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  </head>
+  <body>
+    <div class="map-layout">
+      <div id="map" class="map-box">Map goes here</div>
+
+      <div class="brand-pill">
+        <h1>Vayu Intelligence</h1>
+        <span class="badge">Mock Data</span>
+      </div>
+
+      <div class="station-card">
+        <h2>
+          <span id="name">Bhubaneswar — #104</span>
+          <span class="badge" id="status-badge">Live QC</span>
+        </h2>
+        <h4 id="pm25">PM2.5: 64 µg/m³</h4>
+        <p id="pm10">PM10: 112 µg/m³</p>
+
+        <div class="card-meta">
+          <p id="uptime">Uptime (7d): 94%</p>
+          <p id="lastUpdated">Last updated: 14 mins ago</p>
+          <p id="source">Source: OpenAQ v3</p>
+        </div>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
