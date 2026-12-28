@@ -68,6 +68,36 @@ const map = new maplibregl.Map({
   }
 });
 
+const INDIA_STATES_URL =
+  "https://raw.githubusercontent.com/geohacker/india/master/state/india_state.geojson";
+
+map.on("load", () => {
+  map.addSource("india-states", {
+    type: "geojson",
+    data: INDIA_STATES_URL
+  });
+
+  map.addLayer({
+    id: "states-fill",
+    type: "fill",
+    source: "india-states",
+    paint: {
+      "fill-color": "#e2e8f0",
+      "fill-opacity": 0.92
+    }
+  });
+
+  map.addLayer({
+    id: "states-border",
+    type: "line",
+    source: "india-states",
+    paint: {
+      "line-color": "#0f172a",
+      "line-width": 1
+    }
+  });
+});
+
 function finddata(city) {
   return stations.find(station =>
     station.name.toLowerCase().includes(city.toLowerCase())
